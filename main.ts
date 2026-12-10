@@ -14,6 +14,11 @@ if (LINE.length < 1 || LINE.length > 200) {
 if (!LINE.trim()) {
   throw new Error("entry must not be only white space");
 }
+// A line with leading or trailing spaces would pass the character gate
+// but look sloppy; the entry must be exactly the line, nothing padded.
+if (LINE !== LINE.trim()) {
+  throw new Error("entry must not have leading or trailing spaces");
+}
 // The brief demands one line: a line break inside the text would still
 // pass the character gate but break the one-line form, so reject it.
 if (LINE.includes("\n") || LINE.includes("\r")) {
